@@ -12,7 +12,7 @@ Eight skills that make Claude do data science the careful way: validity checks b
 ## Install
 
 ```bash
-claude plugin install ds-fleet --marketplace OWNER/claude-ds-fleet
+claude plugin install ds-fleet --marketplace imparoj/claude-ds-fleet
 ```
 
 Restart Claude Code, then just describe your problem. The skills trigger from what you ask; you don't need to name them.
