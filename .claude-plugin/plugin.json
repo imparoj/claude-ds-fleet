@@ -1,14 +1,17 @@
 {
   "name": "ds-fleet",
-  "description": "Eight data science skills for Claude: A/B testing, causal inference, ML workflow, model evaluation, forecasting, data profiling, notebook-to-report, stakeholder readouts.",
-  "version": "0.1.0",
+  "description": "Eleven data science skills for Claude: A/B testing, causal inference, ML workflow, model evaluation, forecasting, data profiling, metric investigation, retention and survival, segmentation, notebook-to-report, stakeholder readouts.",
+  "version": "0.2.0",
   "license": "MIT",
   "keywords": [
+    "clustering",
     "data-science",
-    "statistics",
-    "machine-learning",
     "experimentation",
-    "forecasting"
+    "forecasting",
+    "machine-learning",
+    "metrics",
+    "retention",
+    "statistics"
   ],
   "author": {
     "name": "imparoj",

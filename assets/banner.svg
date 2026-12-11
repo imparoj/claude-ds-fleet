@@ -26,5 +26,5 @@
   <text class="num fade" x="1020" y="280" style="fill:var(--ref)">naive baseline</text>
   <text x="70" y="150" font-size="76" font-weight="700" letter-spacing="-2">ds-fleet</text>
   <text x="72" y="200" font-size="26" fill="var(--mute)" style="fill:var(--mute)">Data science skills for Claude</text>
-  <text class="num" x="72" y="250">ab-test · causal · ml · eval</text><text class="num" x="72" y="274">forecast · profile · report · readout</text>
+  <text class="num" x="72" y="244">ab-test · causal · ml · eval</text><text class="num" x="72" y="266">forecast · metrics · retention · segments</text><text class="num" x="72" y="288">profile · notebook · readout</text>
 </svg>

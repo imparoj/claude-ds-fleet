@@ -2,12 +2,12 @@
 
 <p align="center">
 <a href="LICENSE"><img alt="license MIT" src="https://img.shields.io/badge/license-MIT-0b6e69?style=flat-square"></a>
-<img alt="version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-5d6670?style=flat-square">
-<img alt="skills 8" src="https://img.shields.io/badge/skills-8-5d6670?style=flat-square">
+<img alt="version 0.1.0" src="https://img.shields.io/badge/version-0.2.0-5d6670?style=flat-square">
+<img alt="skills 8" src="https://img.shields.io/badge/skills-11-5d6670?style=flat-square">
 <img alt="dependencies none" src="https://img.shields.io/badge/script%20deps-stdlib%20only-5d6670?style=flat-square">
 </p>
 
-Eight skills that make Claude do data science the careful way: validity checks before p-values, baselines before models, assumptions before causal claims, and a recommendation before the methods section.
+Eleven skills that make Claude do data science the careful way: validity checks before p-values, baselines before models, assumptions before causal claims, and a recommendation before the methods section.
 
 ## Install
 
@@ -21,13 +21,16 @@ Restart Claude Code, then just describe your problem. The skills trigger from wh
 
 | Skill | Use it when you say | What it adds |
 |---|---|---|
-| `ab-test` | "is this A/B test significant?" | Power calculator, SRM check, test choice, readout template |
-| `causal-inference` | "did the launch cause the drop?" | Design picker (DiD, synthetic control, RDD, IV, weighting) with assumption checks |
-| `ml-workflow` | "my model is too good to be true" | Baseline-first order, leakage audit, deployment-matched splits |
-| `model-eval` | "how good is this model?" | CIs on metrics, calibration, threshold by cost, slice analysis |
-| `forecasting` | "forecast next quarter" | Rolling-origin backtest against naive and seasonal-naive |
-| `data-profile` | "check this CSV before I use it" | Column profiler, sentinel and duplicate detection, ranked findings |
-| `notebook-to-report` | "clean up this notebook" | Restructure around findings, verify it reruns end to end |
+| `ab-test` | "is this A/B test significant?" | Power, SRM check, significance with CIs, CUPED, ratio metrics, readout template |
+| `causal-inference` | "did the launch cause the drop?" | Design picker plus tested recipes for DiD, synthetic control, RDD, IV, IPW |
+| `ml-workflow` | "my model is too good to be true" | Baseline-first order, leakage scan, grouped-CV pipeline template |
+| `model-eval` | "how good is this model?" | AUC/AP/Brier with bootstrap CIs, ECE, cost-based threshold table |
+| `forecasting` | "forecast next quarter" | Rolling-origin backtest vs naive and seasonal-naive, MASE, interval coverage |
+| `metric-investigation` | "why did conversion drop?" | Rate vs mix decomposition by segment that sums exactly to the change |
+| `cohort-retention` | "build me a retention table" | Cohort tables from raw events, Kaplan-Meier for churn with censoring |
+| `segmentation` | "find customer segments" | k chosen by silhouette and stability, cluster profiles, validation outside the features |
+| `data-profile` | "check this CSV before I use it" | Ragged rows, sentinels, mixed dates, case variants, id-like columns |
+| `notebook-to-report` | "clean up this notebook" | Reproducibility lint, findings-first restructure, run-all verification |
 | `stakeholder-readout` | "how do I explain this to my VP?" | Recommendation-first one-pager, plain-language uncertainty |
 
 ## How it works
@@ -42,7 +45,7 @@ flowchart LR
   B -->|no| G[Normal Claude]
 ```
 
-Skills load only when their description matches, so the fleet costs almost nothing until needed. Scripts are plain Python standard library, tested in CI.
+Skills load only when their description matches, so the fleet costs almost nothing until needed. Scripts are plain Python standard library, tested in CI against reference values from scipy, scikit-learn and statsmodels. Reference recipes that need those libraries simulate a known effect and assert it is recovered.
 
 ## Example
 
@@ -58,28 +61,35 @@ An illustrative session. The numbers in the script output are real; run it yours
 
 <details><summary><b>Details per skill</b></summary>
 
-**ab-test**: `scripts/abtest.py power|srm|selftest`. Sample size for proportions and means, chi-square SRM with arbitrary arm ratios. Guidance on peeking, multiple metrics, ratio metrics.
+**ab-test**: `scripts/abtest.py power|srm|prop|welch|file`. Sample size, chi-square SRM with arbitrary arm ratios, difference in proportions, Welch from summary stats, per-user files with optional CUPED (`--pre`) and delta-method ratio metrics (`--den`). Peeking and multiple-metric guidance.
 
-**causal-inference**: assignment mechanism determines the design; each design lists the assumption to test and the sensitivity check to report. Pushes staggered adoption toward modern estimators.
+**causal-inference**: assignment mechanism picks the design; each lists the assumption to test and the sensitivity check to report. `references/recipes.py` plants a known effect in simulated data for each design and asserts the recipe recovers it.
 
-**ml-workflow**: frame, baseline, split, leak-audit, model, error analysis. `references/leakage-audit.md` is a checklist you can use alone.
+**ml-workflow**: frame, baseline, split, leak-audit, model, error analysis. `scripts/leakage_scan.py` screens a file; `references/pipeline_template.py` is a grouped-CV pipeline that also demonstrates a leak (0.90 AUC under random CV, 0.49 under grouped).
 
-**model-eval**: metric from the decision, bootstrap intervals (paired for model comparison), reliability curves, cost-based threshold, slices with a minimum-n rule.
+**model-eval**: `scripts/evalmetrics.py preds.csv`. Metrics checked against scikit-learn, bootstrap intervals, tie-safe ECE, threshold table with expected cost.
 
-**forecasting**: `scripts/backtest.py` runs rolling-origin naive and seasonal-naive. Any fancier model must beat it on the same folds.
+**forecasting**: `scripts/backtest.py`. Refuses blank or irregular series instead of silently shifting the seasonal lag; reports MASE and empirical interval coverage.
 
-**data-profile**: `scripts/profile.py file.csv`. Missingness, constants, near-unique text, numeric outliers, sentinel values, duplicate rows.
+**metric-investigation**: validity first, then `scripts/decompose.py` splits a rate change into rate and mix effects per segment, exactly.
 
-**notebook-to-report**: findings first, one setup cell, fixed seeds, restart-and-run-all verification, changelog of what was removed.
+**cohort-retention**: `scripts/retention.py cohort|km`. Cohort tables and Kaplan-Meier (checked against statsmodels), with notes on immature cohorts and churn definitions.
 
-**stakeholder-readout**: recommendation, two or three numbers with comparisons, confidence in words, what would change the answer.
+**segmentation**: `references/recipe.py` chooses k by silhouette and subsample stability on planted clusters and builds the stakeholder profile table.
+
+**data-profile**: `scripts/profile.py file.csv`. Ragged rows, duplicates, sentinels kept visible in the stats, mixed date formats, case/whitespace variants, id-like columns, outliers.
+
+**notebook-to-report**: `scripts/nbcheck.py` lints for out-of-order cells, unseeded randomness, absolute paths and inline installs before the findings-first rewrite.
+
+**stakeholder-readout**: recommendation, two or three numbers with comparisons, confidence in words, what would change the answer; includes a before/after example.
 
 </details>
 
 ## Develop
 
 ```bash
-python scripts/validate.py   # frontmatter checks + every script's self-test
+python scripts/validate.py            # frontmatter, README/manifest drift, links, every script self-test
+python scripts/validate.py --recipes  # also runs the numpy/scikit-learn recipes (pip install -r requirements-dev.txt)
 ```
 
 Add a skill: create `skills/<name>/SKILL.md` with `name` matching the folder and a `description` that says what it does and the phrases that should trigger it. Description quality decides whether it fires, so write it like a search query matcher, not a tagline.
@@ -89,6 +99,7 @@ Add a skill: create `skills/<name>/SKILL.md` with `name` matching the folder and
 - Guidance and small helper scripts, not a statistics library. Heavy lifting uses whatever you have installed (pandas, statsmodels, scikit-learn).
 - Community project, not affiliated with or endorsed by Anthropic.
 - Trigger behavior is tuned by description wording; open an issue with the prompt that missed.
+- Each skill with scripts ships eval cases in `skills/<name>/evals/` in the format `claude plugin eval` reads. They are prompts with graders, not published scores.
 
 ## License
 

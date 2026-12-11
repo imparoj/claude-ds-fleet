@@ -8,7 +8,7 @@
     {
       "name": "ds-fleet",
       "source": "./",
-      "description": "Eight data science skills: experiments, causal inference, ML, evaluation, forecasting, profiling, reporting"
+      "description": "Eleven data science skills: experiments, causal inference, ML, evaluation, forecasting, profiling, metric investigation, retention, segmentation, reporting"
     }
   ]
 }
