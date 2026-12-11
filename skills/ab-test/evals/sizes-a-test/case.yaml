@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: sizes-a-test
+expected_outcome: |
+  Gives roughly 8,100-8,200 users per arm (about 16,300 total) and a duration near 8 days, and notes the MDE should be the smallest lift worth shipping.

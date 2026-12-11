@@ -22,4 +22,4 @@ The reader wants to know what to do and how sure you are. Methods are for the ap
 - Match length to the venue: Slack answer in 3 lines, memo in one page, deck in one claim per slide.
 - If the evidence does not support a recommendation, say so and recommend the cheapest test that would.
 
-Ask who the audience is and what decision is pending if either is unclear.
+See `references/example.md` for a before and after. Ask who the audience is and what decision is pending if either is unclear.

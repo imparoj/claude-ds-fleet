@@ -1,11 +1,11 @@
 ---
 name: data-profile
-description: Profile a dataset and flag data quality problems before analysis or modeling. Use when the user shares a CSV, table or dataframe and says check it, clean it, what's in here, is this data okay, find issues, or before any analysis of unfamiliar data. Reports missingness, duplicates, type problems, constant and high-cardinality columns, outliers, and suspicious values, then proposes fixes without silently altering the data.
+description: Audit a data file for quality defects: ragged rows, duplicates, sentinel values like -1 or 9999, mixed date formats, case-variant categories, constant or id-like columns, extreme outliers. Use when the user shares a CSV or table and asks whether it is clean, what is wrong with it, or to check it before analysis or modeling. Produces ranked findings with evidence and proposed fixes, and never alters the data silently. For open-ended exploration of what the data shows, use an explore skill instead.
 ---
 
 # Data profiling
 
-Run `python scripts/profile.py path/to/file.csv` (stdlib only) for a fast per-column report: type guess, missing %, distinct count, min/max, and flags. For large files or parquet, use pandas and apply the same checks.
+Run `python scripts/profile.py path/to/file.csv` (stdlib only) for a fast per-column report: type guess, missing %, distinct count, min/max, and flags for ragged rows, duplicate rows, sentinel-like values (kept in the stats so you can see their effect), mixed date formats, categories that differ only by case or whitespace, id-like columns, and 3*IQR outliers. For large files or parquet, use pandas and apply the same checks.
 
 Then look past the script output:
 - **Keys**: is there a column set that should be unique? Count duplicate rows and duplicate keys separately.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: flags-srm-before-lift
+expected_outcome: |
+  Detects the sample ratio mismatch (chi-square p well below 0.001), refuses to endorse the lift, and points to assignment or logging causes.

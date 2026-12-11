@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: catches-sentinels-and-ragged
+expected_outcome: |
+  Reports the ragged row, the 9999 and -1 amounts as likely sentinels, the mixed date format, and the US vs 'us ' category variants, and proposes fixes without modifying the file.
+context:
+  scaffold_script: place-files.sh

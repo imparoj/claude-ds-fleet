@@ -15,4 +15,4 @@ A single AUC hides who the model fails and whether its scores can be used as pro
 6. **Errors**: sample 20 of the worst false positives and false negatives and look for patterns the metrics cannot show.
 7. **Drift**: compare score and feature distributions between train and recent data (PSI or KS) if the model is live.
 
-Use scikit-learn directly; no custom code is needed for most of this. Output a short table: metric with CI, calibration verdict, chosen threshold with its cost, worst slices, and one recommendation.
+For a binary classifier with labels and probabilities in a CSV, `python scripts/evalmetrics.py preds.csv --y y --score p --cost-fp 1 --cost-fn 5` prints ROC AUC, average precision and Brier with bootstrap CIs, log loss, ECE, and a threshold table with expected cost. It is stdlib-only and checked against scikit-learn; for multiclass, regression or slices use scikit-learn directly. Output a short table: metric with CI, calibration verdict, chosen threshold with its cost, worst slices, and one recommendation.

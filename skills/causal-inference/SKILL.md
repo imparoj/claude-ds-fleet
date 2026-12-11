@@ -23,4 +23,4 @@ State the causal question as a contrast first: treated vs what counterfactual, o
 5. Sensitivity: placebo outcomes, alternate windows, leave-one-out donors, and for selection-on-observables an E-value or Rosenbaum-style bounds.
 6. Write the claim at the strength the design supports: "consistent with an effect of X under parallel trends" beats "caused".
 
-Use statsmodels, linearmodels, or `pyfixest` when available; fall back to plain OLS with dummies if not. Read `references/checklist.md` for the pre-estimate checklist.
+`references/recipes.py` has tested code for DiD (clustered SEs), event-study leads, synthetic control weights, local-linear RDD, inverse-propensity weighting, and 2SLS; it simulates a known effect for each and asserts recovery, so copy from it rather than writing from memory. For IV standard errors use `linearmodels`; for staggered DiD use `pyfixest` or `csdid`. `references/checklist.md` is the pre-estimate checklist.

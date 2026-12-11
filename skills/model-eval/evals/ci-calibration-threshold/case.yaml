@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ci-calibration-threshold
+expected_outcome: |
+  Reports AUC and average precision with confidence intervals, assesses calibration (ECE or reliability) and finds it poor, and picks a threshold by expected cost rather than 0.5.
+context:
+  scaffold_script: place-files.sh

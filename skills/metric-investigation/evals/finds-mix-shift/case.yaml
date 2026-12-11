@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: finds-mix-shift
+expected_outcome: |
+  Shows the drop is entirely a mix shift toward the lower-converting country with zero rate change inside either country, so the search change is not supported as the cause.
+context:
+  scaffold_script: place-files.sh
