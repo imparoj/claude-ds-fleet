@@ -1,0 +1,7 @@
+- Unit, time and treatment timing defined; no anticipation before treatment
+- Pre-trend plot and event-study leads
+- Overlap / common support; balance table before vs after
+- Spillovers between treated and control considered (SUTVA)
+- Standard errors clustered at the level treatment varies
+- One placebo test and one sensitivity test reported
+- Claim wording matches identification strength

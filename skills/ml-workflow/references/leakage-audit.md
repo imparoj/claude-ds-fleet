@@ -1,0 +1,6 @@
+- Any feature computed with information from after the prediction time (status flags, "days since last event" measured at export)
+- Target-derived columns: outcome encoded in IDs, free text, or downstream process fields
+- Duplicates or near-duplicates across train and test; same entity on both sides of a split
+- Scaling, imputation, selection or target encoding fit on the full data before splitting
+- Time-series split that shuffles, or rolling aggregates that include the current row's target
+- Feature importance dominated by one variable; train/valid gap that vanishes on a time-based split

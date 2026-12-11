@@ -1,0 +1,6 @@
+{
+  "name": "ds-fleet",
+  "description": "Data science skills for Claude",
+  "owner": { "name": "ds-fleet maintainers" },
+  "plugins": [{ "name": "ds-fleet", "source": "./", "description": "Eight data science skills: experiments, causal inference, ML, evaluation, forecasting, profiling, reporting" }]
+}
