@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="t d">
+  <title id="t">ds-fleet: data science skills for Claude</title>
+  <desc id="d">An animated line chart with a confidence band beside the project name.</desc>
+  <style>
+    :root { --bg:#f6f4ef; --ink:#1b1f24; --mute:#5d6670; --grid:#d9d5cb; --line:#0b6e69; --band:#0b6e69; --ref:#b4532a; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#14181c; --ink:#eceae4; --mute:#9aa3ab; --grid:#2a3036; --line:#4fc3bb; --band:#4fc3bb; --ref:#e08a5f; } }
+    text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--ink); }
+    .num { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: var(--mute); font-size: 13px; }
+    .draw { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 2.4s ease-out .3s forwards; }
+    .fade { opacity: 0; animation: fade 1s ease-out 2.2s forwards; }
+    .dot { opacity: 0; animation: fade .4s ease-out 2.6s forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes fade { to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .draw, .fade, .dot { animation: none; stroke-dashoffset: 0; opacity: 1; } }
+  </style>
+  <rect width="1200" height="360" fill="var(--bg)"/>
+  <g stroke="var(--grid)" stroke-width="1">
+    <path d="M600 60H1140M600 120H1140M600 180H1140M600 240H1140M600 300H1140"/>
+    <path d="M600 300V60M720 300V60M840 300V60M960 300V60M1080 300V60" stroke-dasharray="2 6"/>
+  </g>
+  <path class="fade" d="M960 190 L1020 168 L1080 140 L1140 112 L1140 188 L1080 196 L1020 204 L960 210Z" fill="var(--band)" fill-opacity=".16"/>
+  <path class="draw" pathLength="1000" d="M600 262 C650 250 680 270 720 236 S790 214 840 224 S910 190 960 200 S1020 186 1080 168 L1140 150" fill="none" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M600 258 L1140 258" stroke="var(--ref)" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <circle class="dot" cx="1140" cy="150" r="5" fill="var(--line)"/>
+  <text class="num" x="600" y="326">t0</text><text class="num" x="1086" y="326">t+h</text>
+  <text class="num fade" x="1020" y="280" style="fill:var(--ref)">naive baseline</text>
+  <text x="70" y="150" font-size="76" font-weight="700" letter-spacing="-2">ds-fleet</text>
+  <text x="72" y="200" font-size="26" fill="var(--mute)" style="fill:var(--mute)">Data science skills for Claude</text>
+  <text class="num" x="72" y="250">ab-test · causal · ml · eval</text><text class="num" x="72" y="274">forecast · profile · report · readout</text>
+</svg>
