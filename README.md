@@ -99,7 +99,7 @@ Add a skill: create `skills/<name>/SKILL.md` with `name` matching the folder and
 - Guidance and small helper scripts, not a statistics library. Heavy lifting uses whatever you have installed (pandas, statsmodels, scikit-learn).
 - Community project, not affiliated with or endorsed by Anthropic.
 - Trigger behavior is tuned by description wording; open an issue with the prompt that missed.
-- Each skill with scripts ships eval cases in `skills/<name>/evals/` in the format `claude plugin eval` reads. They are prompts with graders, not published scores.
+- Each skill with scripts ships eval cases in `evals/<skill>/` in the format `claude plugin eval` reads. They are prompts with graders, not published scores.
 
 ## License
 

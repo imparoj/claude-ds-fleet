@@ -32,7 +32,7 @@ for d in skills:
     for s in d.glob("scripts/*.py"):
         ok, out = run([sys.executable, str(s), "--selftest"])
         if not ok: bad.append(f"{s.relative_to(root)}: selftest failed: {out[-300:]}")
-    for case in d.glob("evals/*/"):
+    for case in (root / "evals" / d.name).glob("*/"):
         for need in ("prompt.md", "case.yaml"):
             if not (case / need).exists(): bad.append(f"{case.relative_to(root)}: missing {need}")
         if not list(case.glob("graders/*.md")): bad.append(f"{case.relative_to(root)}: no graders")
