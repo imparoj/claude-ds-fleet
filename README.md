@@ -15,7 +15,7 @@ Eleven skills that make Claude do data science the careful way: validity checks 
 claude plugin install ds-fleet --marketplace imparoj/claude-ds-fleet
 ```
 
-Restart Claude Code, then just describe your problem. The skills trigger from what you ask; you don't need to name them.
+Restart Claude Code, then describe your problem. Skills can trigger from what you ask, but Claude often answers a plain question directly instead of loading one (in a headless test, real prompts loaded the matching skill in 1 of 55 runs). To be sure a skill and its scripts are used, name it: `use the ab-test skill on this`, or `/ds-fleet:ab-test`.
 
 ## What's inside
 
