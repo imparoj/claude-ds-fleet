@@ -94,6 +94,18 @@ python scripts/validate.py --recipes  # also runs the numpy/scikit-learn recipes
 
 Add a skill: create `skills/<name>/SKILL.md` with `name` matching the folder and a `description` that says what it does and the phrases that should trigger it. Description quality decides whether it fires, so write it like a search query matcher, not a tagline.
 
+## Measured example
+
+Each case in `evals/` is run with and without the plugin by `claude plugin eval`. The one clear gap so far is `model-eval`: given `preds.csv` (labels and fraud scores) and asked whether the model is good, whether its probabilities can be trusted, and what threshold to use, runs without the plugin scored **0.67** and runs with it scored **1.00** (3 runs each, 4 graders).
+
+| Case | With | Without |
+|---|---|---|
+| `model-eval` / `ci-calibration-threshold` | 1.00 | 0.67 |
+
+Without the plugin, every run reported AUC as a bare number with no uncertainty interval, and one run never said how many frauds were missed at its threshold. Of the other four cases (`ab-test` x2, `data-profile`, `metric-investigation`), three tied and `data-profile` was a noisy +0.07.
+
+Small sample: 3 runs per arm, one task, a small LLM judge. Treat it as a signal, not a benchmark. Reproduce with `claude plugin eval . --case 'ci-*' --allow-tools Write,Edit,Bash --scaffold`.
+
 ## Scope and limits
 
 - Guidance and small helper scripts, not a statistics library. Heavy lifting uses whatever you have installed (pandas, statsmodels, scikit-learn).
