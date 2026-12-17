@@ -94,6 +94,30 @@ python scripts/validate.py --recipes  # also runs the numpy/scikit-learn recipes
 
 Add a skill: create `skills/<name>/SKILL.md` with `name` matching the folder and a `description` that says what it does and the phrases that should trigger it. Description quality decides whether it fires, so write it like a search query matcher, not a tagline.
 
+## Make Claude reach for the skills
+
+By default Claude often answers directly instead of loading a skill. Adding this to your project or user `CLAUDE.md` raised the share of realistic prompts that loaded the matching skill from 1 of 55 runs to 21 of 55 in a headless test, with no skill loaded on 18 unrelated prompts.
+
+````markdown
+## Data science skills
+
+The ds-fleet plugin provides data science skills. For any task in these areas, invoke the matching skill with the Skill tool before answering, even if you could answer from memory, because each skill carries checks and scripts that catch mistakes:
+
+- A/B tests, experiments, significance, sample size, SRM: `ds-fleet:ab-test`
+- Effects of launches or policies without randomization: `ds-fleet:causal-inference`
+- Building or debugging supervised models, leakage, CV: `ds-fleet:ml-workflow`
+- Judging a model's metrics, calibration, thresholds: `ds-fleet:model-eval`
+- Forecasts and time series: `ds-fleet:forecasting`
+- Checking a data file for quality problems: `ds-fleet:data-profile`
+- Why a metric moved: `ds-fleet:metric-investigation`
+- Retention, churn, cohorts, survival: `ds-fleet:cohort-retention`
+- Clustering and customer segments: `ds-fleet:segmentation`
+- Turning a notebook into a report: `ds-fleet:notebook-to-report`
+- Explaining results to non-technical stakeholders: `ds-fleet:stakeholder-readout`
+````
+
+Where it helped: tasks with a file or a deliverable (`model-eval`, `forecasting`, `data-profile` 5/5 each, `stakeholder-readout` 4/5). Where it did not: chat-only questions with no file (`ab-test`, `causal-inference`, `ml-workflow`, `cohort-retention`, `segmentation`, `metric-investigation` stayed at 0/5), even with stricter wording. For those, name the skill. Small test: 5 runs per prompt, prompts written by the maintainer, headless mode only.
+
 ## Measured example
 
 Each case in `evals/` is run with and without the plugin by `claude plugin eval`. The one clear gap so far is `model-eval`: given `preds.csv` (labels and fraud scores) and asked whether the model is good, whether its probabilities can be trusted, and what threshold to use, runs without the plugin scored **0.67** and runs with it scored **1.00** (3 runs each, 4 graders).
