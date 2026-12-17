@@ -36,6 +36,8 @@ for d in skills:
         for need in ("prompt.md", "case.yaml"):
             if not (case / need).exists(): bad.append(f"{case.relative_to(root)}: missing {need}")
         if not list(case.glob("graders/*.md")): bad.append(f"{case.relative_to(root)}: no graders")
+ok, out = run([sys.executable, str(root / "hooks/route.py"), "--selftest"])
+if not ok: bad.append(f"hooks/route.py: selftest failed: {out[-300:]}")
 if "--recipes" in sys.argv:
     for r in root.glob("skills/*/references/*.py"):
         ok, out = run([sys.executable, str(r)])

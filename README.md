@@ -2,7 +2,7 @@
 
 <p align="center">
 <a href="LICENSE"><img alt="license MIT" src="https://img.shields.io/badge/license-MIT-0b6e69?style=flat-square"></a>
-<img alt="version 0.1.0" src="https://img.shields.io/badge/version-0.2.0-5d6670?style=flat-square">
+<img alt="version 0.1.0" src="https://img.shields.io/badge/version-0.3.0-5d6670?style=flat-square">
 <img alt="skills 8" src="https://img.shields.io/badge/skills-11-5d6670?style=flat-square">
 <img alt="dependencies none" src="https://img.shields.io/badge/script%20deps-stdlib%20only-5d6670?style=flat-square">
 </p>
@@ -15,7 +15,7 @@ Eleven skills that make Claude do data science the careful way: validity checks 
 claude plugin install ds-fleet --marketplace imparoj/claude-ds-fleet
 ```
 
-Restart Claude Code, then describe your problem. Skills can trigger from what you ask, but Claude often answers a plain question directly instead of loading one (in a headless test, real prompts loaded the matching skill in 1 of 55 runs). To be sure a skill and its scripts are used, name it: `use the ab-test skill on this`, or `/ds-fleet:ab-test`.
+Restart Claude Code, then describe your problem. Skills can trigger from what you ask, but Claude often answers a plain question directly instead of loading one, so the plugin includes a hook that nudges it (see below). To be sure a skill and its scripts are used, name it: `use the ab-test skill on this`, or `/ds-fleet:ab-test`.
 
 ## What's inside
 
@@ -96,7 +96,19 @@ Add a skill: create `skills/<name>/SKILL.md` with `name` matching the folder and
 
 ## Make Claude reach for the skills
 
-By default Claude often answers directly instead of loading a skill. Adding this to your project or user `CLAUDE.md` raised the share of realistic prompts that loaded the matching skill from 1 of 55 runs to 21 of 55 in a headless test, with no skill loaded on 18 unrelated prompts.
+Left alone, Claude often answers a data science question from memory instead of loading a skill: in a headless test, real prompts loaded the matching skill in 1 of 55 runs. So the plugin ships a small hook (`hooks/route.py`) that, when your prompt clearly looks like one of these tasks, adds a one-line reminder to load the matching skill. It is local regex only: no network, no logging, silent when nothing matches. Turn it off with `DS_FLEET_NO_ROUTE=1`.
+
+Measured in headless mode, 4 runs per prompt, prompts the patterns had never seen:
+
+| | Matching skill loaded |
+|---|---|
+| No hook | 1 of 55 runs |
+| Hook, fresh prompts | 21 of 44 runs (48%) |
+| Hook, 32 unrelated or conceptual prompts | 0 loaded (no false fires) |
+
+Where it falls short: it is keyword matching, so a request phrased in words the patterns don't cover is not nudged (`ab-test`, `causal-inference`, `ml-workflow`, `model-eval` and `forecasting` each missed all 4 runs on one fresh prompt). Name the skill when that happens: `use the ab-test skill`, or `/ds-fleet:ab-test`. Small test, maintainer-written prompts, headless mode only.
+
+Prefer no hook? A `CLAUDE.md` snippet also works (1 of 55 to 21 of 55 on the same prompts, but not for chat-only questions):
 
 ````markdown
 ## Data science skills
@@ -115,8 +127,6 @@ The ds-fleet plugin provides data science skills. For any task in these areas, i
 - Turning a notebook into a report: `ds-fleet:notebook-to-report`
 - Explaining results to non-technical stakeholders: `ds-fleet:stakeholder-readout`
 ````
-
-Where it helped: tasks with a file or a deliverable (`model-eval`, `forecasting`, `data-profile` 5/5 each, `stakeholder-readout` 4/5). Where it did not: chat-only questions with no file (`ab-test`, `causal-inference`, `ml-workflow`, `cohort-retention`, `segmentation`, `metric-investigation` stayed at 0/5), even with stricter wording. For those, name the skill. Small test: 5 runs per prompt, prompts written by the maintainer, headless mode only.
 
 ## Measured example
 

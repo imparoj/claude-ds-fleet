@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+- **Routing hook** (`hooks/route.py`): reminds Claude to load the matching skill when a prompt clearly fits one. Headless test: matching skill loaded in 21 of 44 runs on prompts the patterns had not seen (1 of 55 without), 0 false fires on 32 unrelated prompts. Opt out with `DS_FLEET_NO_ROUTE=1`.
+- README: how to invoke skills explicitly (`/ds-fleet:<name>`, verified), measured `model-eval` example, `CLAUDE.md` alternative.
+- Evals moved to repo-root `evals/` so `claude plugin eval` can run them.
+
 ## 0.2.0
 - **New skills**: `metric-investigation`, `cohort-retention`, `segmentation`.
 - **ab-test**: significance tests with CIs (`prop`, `welch`, `file`), CUPED, delta-method ratio metrics, sequential-testing guidance. Self-test values now come from scipy, not from the script itself. Invalid inputs (baseline + mde >= 1) give a clear error instead of a math error.

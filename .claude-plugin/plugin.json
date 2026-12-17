@@ -1,7 +1,7 @@
 {
   "name": "ds-fleet",
   "description": "Eleven data science skills for Claude: A/B testing, causal inference, ML workflow, model evaluation, forecasting, data profiling, metric investigation, retention and survival, segmentation, notebook-to-report, stakeholder readouts.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "MIT",
   "keywords": [
     "clustering",
