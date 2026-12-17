@@ -15,7 +15,7 @@ Eleven skills that make Claude do data science the careful way: validity checks 
 claude plugin install ds-fleet --marketplace imparoj/claude-ds-fleet
 ```
 
-Restart Claude Code, then describe your problem. Skills can trigger from what you ask, but Claude often answers a plain question directly instead of loading one, so the plugin includes a hook that nudges it (see below). To be sure a skill and its scripts are used, name it: `use the ab-test skill on this`, or `/ds-fleet:ab-test`.
+Restart Claude Code, then describe your problem. Skills can trigger from what you ask, but Claude sometimes answers a plain question directly instead of loading one, so the plugin includes a hook that nudges it (see below). To be sure a skill and its scripts are used, name it: `use the ab-test skill on this`, or `/ds-fleet:ab-test`.
 
 ## What's inside
 
@@ -96,9 +96,9 @@ Add a skill: create `skills/<name>/SKILL.md` with `name` matching the folder and
 
 ## Make Claude reach for the skills
 
-Left alone, Claude often answers a data science question from memory instead of loading a skill: in a headless test, real prompts loaded the matching skill in 1 of 55 runs. So the plugin ships a small hook (`hooks/route.py`) that, when your prompt clearly looks like one of these tasks, adds a one-line reminder to load the matching skill. It is local regex only: no network, no logging, silent when nothing matches. Turn it off with `DS_FLEET_NO_ROUTE=1`.
+Left alone, Claude sometimes answers a data science question from memory instead of loading a skill. How often depends on how you run it: in headless mode (`claude -p`), real prompts loaded the matching skill in 1 of 55 runs; in an interactive session it was far higher (4 of 7 on prompts the hook matches, hook off). So the plugin ships a small hook (`hooks/route.py`) that, when your prompt clearly looks like one of these tasks, adds a one-line reminder to load the matching skill. It is local regex only: no network, no logging, silent when nothing matches. Turn it off with `DS_FLEET_NO_ROUTE=1`.
 
-Measured in headless mode, 4 runs per prompt, prompts the patterns had never seen:
+**Headless** (`claude -p`), 4 runs per prompt, prompts the patterns had never seen:
 
 | | Matching skill loaded |
 |---|---|
@@ -106,7 +106,9 @@ Measured in headless mode, 4 runs per prompt, prompts the patterns had never see
 | Hook, fresh prompts | 21 of 44 runs (48%) |
 | Hook, 32 unrelated or conceptual prompts | 0 loaded (no false fires) |
 
-Where it falls short: it is keyword matching, so a request phrased in words the patterns don't cover is not nudged (`ab-test`, `causal-inference`, `ml-workflow`, `model-eval` and `forecasting` each missed all 4 runs on one fresh prompt). Name the skill when that happens: `use the ab-test skill`, or `/ds-fleet:ab-test`. Small test, maintainer-written prompts, headless mode only.
+**Interactive** (Claude Code in a terminal, one run per prompt, so treat as anecdotal): on 7 prompts the patterns match, the matching skill loaded in 4 with the hook off and 6 with it on (the hook added `ab-test` and `cohort-retention`); on 4 prompts the patterns don't match, 0 of 4 with the hook off; conceptual questions ("what does churn mean") loaded nothing in either setting. `ml-workflow` never loaded in either mode. So the hook's measured benefit is large in headless and automated use and modest in interactive use.
+
+Where it falls short: it is keyword matching, so a request phrased in words the patterns don't cover is not nudged (`ab-test`, `causal-inference`, `ml-workflow`, `model-eval` and `forecasting` each missed all 4 runs on one fresh prompt). Name the skill when that happens: `use the ab-test skill`, or `/ds-fleet:ab-test`. Small tests, maintainer-written prompts.
 
 Prefer no hook? A `CLAUDE.md` snippet also works (1 of 55 to 21 of 55 on the same prompts, but not for chat-only questions):
 

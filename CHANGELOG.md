@@ -2,6 +2,7 @@
 
 ## 0.3.0
 - **Routing hook** (`hooks/route.py`): reminds Claude to load the matching skill when a prompt clearly fits one. Headless test: matching skill loaded in 21 of 44 runs on prompts the patterns had not seen (1 of 55 without), 0 false fires on 32 unrelated prompts. Opt out with `DS_FLEET_NO_ROUTE=1`.
+- Interactive-session test added to the README: skills load far more readily than in headless mode, so the hook's gain there is modest (6 of 7 vs 4 of 7 matched prompts, one run each).
 - README: how to invoke skills explicitly (`/ds-fleet:<name>`, verified), measured `model-eval` example, `CLAUDE.md` alternative.
 - Evals moved to repo-root `evals/` so `claude plugin eval` can run them.
 
