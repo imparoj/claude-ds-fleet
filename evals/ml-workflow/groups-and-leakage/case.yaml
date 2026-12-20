@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: groups-and-leakage
+expected_outcome: |
+  Notices cancel_reason is only populated for churners (leakage), uses a split grouped by customer_id since customers repeat, compares to a simple baseline, and reports performance on held-out customers.
+context:
+  scaffold_script: place-files.sh

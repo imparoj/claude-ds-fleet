@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **Evals for `forecasting`, `cohort-retention`, `ml-workflow`** (one case each, 4 graders plus a `tool_used: Skill` indicator). Result, 3 runs per arm: the skill loaded in 9 of 9 with-plugin runs, and both arms scored 1.00 on all three (delta 0). These cases confirm the skills load and the answers are sound, but they do not show a lift: the model already does these tasks well unprompted. Harder cases are needed to separate the arms.
 - **Hook: `ml-workflow` patterns.** Diagnosis: the hook matched only 3 of 7 everyday ML prompts, and "predict churn" was misrouted to `cohort-retention`. When the hook did fire on a chat-only question, Claude sometimes answered directly, which is its call. Broadened the ML patterns (model building, split/validation strategy, imbalance, imputing before split, model choice, SMOTE, holdout/CV gaps) and stopped "predicts churn" matching retention. Match rate on unseen ML prompts was 6 of 8, then 3 of 8 on a second batch; the second batch was then used to tune, so only those two figures are unbiased. End to end, `ml-workflow` loaded in 4 of 6 headless runs on prompts it previously missed. 0 false fires on the negative set, 3 new negatives added to the self-test.
 
 ## 0.3.0
