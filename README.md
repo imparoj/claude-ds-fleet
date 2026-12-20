@@ -106,7 +106,7 @@ Left alone, Claude sometimes answers a data science question from memory instead
 | Hook, fresh prompts | 21 of 44 runs (48%) |
 | Hook, 32 unrelated or conceptual prompts | 0 loaded (no false fires) |
 
-**Interactive** (Claude Code in a terminal, one run per prompt, so treat as anecdotal): on 7 prompts the patterns match, the matching skill loaded in 4 with the hook off and 6 with it on (the hook added `ab-test` and `cohort-retention`); on 4 prompts the patterns don't match, 0 of 4 with the hook off; conceptual questions ("what does churn mean") loaded nothing in either setting. `ml-workflow` never loaded in either mode. So the hook's measured benefit is large in headless and automated use and modest in interactive use.
+**Interactive** (Claude Code in a terminal, one run per prompt, so treat as anecdotal): on 7 prompts the patterns match, the matching skill loaded in 4 with the hook off and 6 with it on (the hook added `ab-test` and `cohort-retention`); on 4 prompts the patterns don't match, 0 of 4 with the hook off; conceptual questions ("what does churn mean") loaded nothing in either setting. `ml-workflow` never loaded in either mode in that test, because the hook's patterns missed everyday ML phrasing; that is fixed in the unreleased changes (see CHANGELOG). So the hook's measured benefit is large in headless and automated use and modest in interactive use.
 
 Where it falls short: it is keyword matching, so a request phrased in words the patterns don't cover is not nudged (`ab-test`, `causal-inference`, `ml-workflow`, `model-eval` and `forecasting` each missed all 4 runs on one fresh prompt). Name the skill when that happens: `use the ab-test skill`, or `/ds-fleet:ab-test`. Small tests, maintainer-written prompts.
 

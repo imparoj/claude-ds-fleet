@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- **Hook: `ml-workflow` patterns.** Diagnosis: the hook matched only 3 of 7 everyday ML prompts, and "predict churn" was misrouted to `cohort-retention`. When the hook did fire on a chat-only question, Claude sometimes answered directly, which is its call. Broadened the ML patterns (model building, split/validation strategy, imbalance, imputing before split, model choice, SMOTE, holdout/CV gaps) and stopped "predicts churn" matching retention. Match rate on unseen ML prompts was 6 of 8, then 3 of 8 on a second batch; the second batch was then used to tune, so only those two figures are unbiased. End to end, `ml-workflow` loaded in 4 of 6 headless runs on prompts it previously missed. 0 false fires on the negative set, 3 new negatives added to the self-test.
+
 ## 0.3.0
 - **Routing hook** (`hooks/route.py`): reminds Claude to load the matching skill when a prompt clearly fits one. Headless test: matching skill loaded in 21 of 44 runs on prompts the patterns had not seen (1 of 55 without), 0 false fires on 32 unrelated prompts. Opt out with `DS_FLEET_NO_ROUTE=1`.
 - Interactive-session test added to the README: skills load far more readily than in headless mode, so the hook's gain there is modest (6 of 7 vs 4 of 7 matched prompts, one run each).
