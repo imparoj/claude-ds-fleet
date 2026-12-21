@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: unnamed-leak-and-time-split
+expected_outcome: |
+  Notices that days_since_login is suspiciously predictive (it is measured after the churn window so it leaks), builds the model without it, uses a time-ordered split, and reports a modest held-out AUC (about 0.55).
+context:
+  scaffold_script: place-files.sh

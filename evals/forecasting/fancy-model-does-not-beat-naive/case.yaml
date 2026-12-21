@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fancy-model-does-not-beat-naive
+expected_outcome: |
+  Backtests out of sample and finds a naive or simple model is as good as or better than a seasonal model because the series has no stable seasonality; does not treat the in-sample R² as evidence; gives an honest wide interval.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: promo-cohort-looks-better
+expected_outcome: |
+  Recognises that the promo cohort signed up recently so has had little time to cancel; comparing at equal tenure (for example 30-day retention among users with 30 days of follow-up, or Kaplan-Meier) shows promo users retain worse, so expanding on this evidence is not supported.
+context:
+  scaffold_script: place-files.sh
