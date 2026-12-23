@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **`model-eval` +0.33 did not replicate.** At 10 runs per arm both arms scored 1.00 on all four graders (delta 0, cost about $3.60). The README's measured-example section is rewritten around the 10-run results; the earlier 3-run figure was noise.
 - **Harder eval cases** (3 runs per arm): `cohort-retention/promo-cohort-looks-better` (with 1.00, without 0.92, delta +0.08: a baseline run endorsed the misleading "39% vs 73% cancelled"), `ml-workflow/unnamed-leak-and-time-split`, `forecasting/fancy-model-does-not-beat-naive` (1.00 in both arms, no lift).
 - **Fix found by the ml-workflow case:** with the skill loaded, all 3 runs shipped a ~0.97 AUC built on a leaking `days_since_login` (score 0.25 against 0.50 without; delta -0.25), because `leakage_scan.py` only flagged correlation above 0.95. It now also flags any numeric feature that alone reaches AUC 0.85 on a binary target. After the fix: with 0.50, without 0.33 (delta +0.17). Both arms still fail the "report a modest AUC" grader, and 3 runs is too few to call the delta real.
 - **10-run check of that case** (10 runs per arm, after the scanner fix): with 0.925, without 0.825, delta +0.10 with a 95% interval of about +/-0.13, so not distinguishable from zero. Leak flagged in 10/10 runs with the skill and 9/10 without; the "modest AUC" grader passed 7/10 with and 4/10 without. The earlier 3-run figures (0.50 vs 0.33, and the -0.25 before the fix) were mostly noise, so the scanner fix is untested as a cause of any change.

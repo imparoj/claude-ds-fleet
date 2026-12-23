@@ -130,17 +130,19 @@ The ds-fleet plugin provides data science skills. For any task in these areas, i
 - Explaining results to non-technical stakeholders: `ds-fleet:stakeholder-readout`
 ````
 
-## Measured example
+## Measured results
 
-Each case in `evals/` is run with and without the plugin by `claude plugin eval`. The one clear gap so far is `model-eval`: given `preds.csv` (labels and fraud scores) and asked whether the model is good, whether its probabilities can be trusted, and what threshold to use, runs without the plugin scored **0.67** and runs with it scored **1.00** (3 runs each, 4 graders).
+Each case in `evals/` is run with and without the plugin by `claude plugin eval`. The honest summary: on the cases written so far, **no lift that survives more runs**.
 
-| Case | With | Without |
-|---|---|---|
-| `model-eval` / `ci-calibration-threshold` | 1.00 | 0.67 |
+| Case | Runs per arm | With | Without |
+|---|---|---|---|
+| `model-eval` / `ci-calibration-threshold` | 10 | 1.00 | 1.00 |
+| `ml-workflow` / `unnamed-leak-and-time-split` | 10 | 0.93 | 0.83 (+0.10, interval about ±0.13) |
+| `ab-test` x2, `data-profile`, `metric-investigation`, `forecasting` x2, `cohort-retention` x2, `ml-workflow` (easy case) | 3 | tied or within noise | |
 
-Without the plugin, every run reported AUC as a bare number with no uncertainty interval, and one run never said how many frauds were missed at its threshold. Of the other four cases (`ab-test` x2, `data-profile`, `metric-investigation`), three tied and `data-profile` was a noisy +0.07.
+An early 3-run result showed `model-eval` at 1.00 against 0.67; it did not replicate at 10 runs, where both arms scored 1.00 on every grader. The one gap that may be real is the `ml-workflow` "report a modest held-out AUC" grader (7 of 10 with, 4 of 10 without), which 10 runs cannot confirm. In `cohort-retention` / `promo-cohort-looks-better`, one of three runs without the plugin endorsed a misleading comparison.
 
-Small sample: 3 runs per arm, one task, a small LLM judge. Treat it as a signal, not a benchmark. Reproduce with `claude plugin eval . --case 'ci-*' --allow-tools Write,Edit,Bash --scaffold`.
+What the evals did find: a bug in `ml-workflow`'s leakage scanner, now fixed. Small samples and a small LLM judge, so treat all of this as a smoke test, not a benchmark. Reproduce with `claude plugin eval . --case 'ci-*' --allow-tools Write,Edit,Bash --scaffold`.
 
 ## Scope and limits
 
