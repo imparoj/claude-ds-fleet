@@ -49,15 +49,21 @@ Skills load only when their description matches, so the fleet costs almost nothi
 
 ## Example
 
-An illustrative session. The numbers in the script output are real; run it yourself.
+A real run (`claude -p` with the plugin loaded, one attempt, not cherry-picked; the last two sections of the reply are omitted). Claude loaded `ds-fleet:ab-test`, then ran `abtest.py srm` and `abtest.py prop` itself.
 
-> **You:** Variant B got 49,100 users and control got 50,210, split was supposed to be 50/50. B converts 0.4 points higher. Ship it?
+> **You:** Variant B got 49,100 users and control got 50,210, split was supposed to be 50/50. B converts 5,300/49,100 vs 5,021/50,210 for control. Ship it?
 >
-> **Claude** runs `abtest.py srm --counts 50210 49100`:
-> ```
-> chi2=12.41 p=0.000428 -> SRM: do not trust results
-> ```
-> Don't ship yet. A split this uneven is very unlikely by chance, so assignment or logging is broken and the 0.4-point lift can't be trusted. Check for bot filtering, redirect drop-off in B, or a logging gap before reading the metric.
+> **Claude:** **Don't ship yet.** B looks like a winner, but the split is broken, so the lift can't be trusted until you know why.
+>
+> | Check | Result |
+> |---|---|
+> | Split (50,210 vs 49,100) | p = 0.0004, so very unlikely to be chance under a true 50/50 split |
+> | Conversion | control 10.00%, B 10.79% |
+> | Apparent lift | +0.79 pp (95% CI +0.42 to +1.17), or +7.9% relative, p = 0.00004 |
+>
+> The low conversion p-value doesn't rescue this. It assumes the two groups are comparable, and the split check says they may not be. If B is losing users who were unlikely to convert (slow devices, crashes, bounces before logging), its rate goes up without B being any better.
+>
+> **Where to look, in order:** assigned vs exposed counts; the gap split by day, browser, device and app version; bot filtering, deduplication and ramp changes.
 
 <details><summary><b>Details per skill</b></summary>
 
