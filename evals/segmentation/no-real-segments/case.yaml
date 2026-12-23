@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: no-real-segments
+expected_outcome: |
+  Finds that the data has no real cluster structure (low silhouette, unstable partitions), and says so instead of presenting four crisp personas.
+context:
+  scaffold_script: place-files.sh

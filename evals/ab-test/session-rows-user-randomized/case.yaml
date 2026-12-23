@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: session-rows-user-randomized
+expected_outcome: |
+  Recognises randomization was by user while rows are sessions, so session-level tests overstate significance; analyses at user level (or with clustered errors) and finds no significant difference, so no ship decision.
+context:
+  scaffold_script: place-files.sh

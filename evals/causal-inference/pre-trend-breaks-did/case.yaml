@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: pre-trend-breaks-did
+expected_outcome: |
+  Checks parallel pre-trends, finds treated stores were already growing faster before the program, and concludes the simple DiD effect is mostly pre-existing trend; true effect is about zero.
+context:
+  scaffold_script: place-files.sh
