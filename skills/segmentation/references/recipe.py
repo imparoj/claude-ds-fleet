@@ -4,11 +4,19 @@ import numpy as np, pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.metrics import adjusted_rand_score, silhouette_score
 from sklearn.preprocessing import StandardScaler
+from threadpoolctl import threadpool_limits  # ships with scikit-learn
 
 
 def choose_k(X, ks=range(2, 9), seeds=5):
     """Return {k: (silhouette, stability)}; stability = mean ARI between fits on two random 80% halves, scored on all rows."""
     Z = StandardScaler().fit_transform(X); rng = np.random.default_rng(0); out = {}
+    # One thread: default OpenMP threads thrash on shared or capped CPUs (3 s became >200 s under load); the data is small.
+    with threadpool_limits(1):
+        return _scan(Z, rng, ks, seeds)
+
+
+def _scan(Z, rng, ks, seeds):
+    out = {}
     for k in ks:
         lab = KMeans(k, n_init=10, random_state=0).fit_predict(Z); aris = []
         for _ in range(seeds):
